@@ -2,7 +2,7 @@
 
 Osobista strona na GitHub Pages: imię, link do GitHuba i [ContributionSkyline](src/components/ui/contribution-skyline.tsx) (rok aktywności jako mapa 2D / skyline 3D).
 
-Stack: Vite, React 19, TypeScript (strict), Tailwind CSS v4, shadcn.
+Stack: Vite, React 19, TypeScript (strict), Tailwind CSS v4.
 
 ## Development
 
@@ -24,7 +24,7 @@ Po zakończeniu animacji strona ustawia `document.documentElement.dataset.ready 
 po czym buduje i wdraża stronę. Przy błędzie skrypt zostawia istniejący plik i kończy się kodem 0.
 Lokalnie: `GITHUB_TOKEN=<token> pnpm fetch-contributions`.
 
-## Dlaczego komponenty są w `src/components/ui`
+## Vendorowany komponent
 
-To konwencja shadcn: `components.json` mapuje alias `@/components/ui` na ten katalog, więc `shadcn add <komponent>`
-zapisuje tam pliki, a importy działają przez alias `@` → `src`. `contribution-skyline.tsx` jest vendorowany bez zmian.
+`src/components/ui/contribution-skyline.tsx` jest vendorowany bez zmian i wyłączony z ESLinta i Prettiera.
+Alias `@` → `src` zostaje w `tsconfig` i `vite.config.ts`.
