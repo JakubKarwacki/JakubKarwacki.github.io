@@ -23,7 +23,9 @@ function useContributions() {
     const ctrl = new AbortController()
     fetch(`${import.meta.env.BASE_URL}contributions.json`, { signal: ctrl.signal })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-      .then((d: unknown) => setState({ done: true, data: Array.isArray(d) ? (d as ContributionDay[]) : undefined }))
+      .then((d: unknown) =>
+        setState({ done: true, data: Array.isArray(d) ? (d as ContributionDay[]) : undefined }),
+      )
       .catch((e: unknown) => {
         if (!ctrl.signal.aborted) {
           console.warn("contributions.json unavailable, showing sample data", e)
@@ -73,7 +75,10 @@ export default function App() {
       {...(params.embed ? { footer: null } : {})}
     />
   ) : (
-    <div className="h-[420px] w-full animate-pulse rounded-xl border border-border bg-muted/40" aria-hidden="true" />
+    <div
+      className="h-[420px] w-full animate-pulse rounded-xl border border-border bg-muted/40"
+      aria-hidden="true"
+    />
   )
 
   if (params.embed) {

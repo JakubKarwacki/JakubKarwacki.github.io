@@ -9,7 +9,8 @@ Stack: Vite, React 19, TypeScript (strict), Tailwind CSS v4, shadcn.
 ```sh
 pnpm install
 pnpm dev          # http://localhost:5173
-pnpm lint && pnpm typecheck && pnpm test && pnpm build
+pnpm check        # lint + format:check + typecheck + test + build (to samo robi CI)
+pnpm format       # Prettier (zapis)
 ```
 
 Parametry URL (używane przez workflow generujący obrazek do profile README):

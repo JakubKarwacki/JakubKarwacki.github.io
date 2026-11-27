@@ -6,11 +6,11 @@
     <meta name="color-scheme" content="light dark" />
     <title>Jakub Karwacki</title>
     <script>
-      (function () {
-        var t = new URLSearchParams(location.search).get("theme");
-        var dark = t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-        document.documentElement.classList.toggle("dark", dark);
-      })();
+      ;(function () {
+        var t = new URLSearchParams(location.search).get("theme")
+        var dark = t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches
+        document.documentElement.classList.toggle("dark", dark)
+      })()
     </script>
   </head>
   <body>

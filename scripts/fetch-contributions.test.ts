@@ -1,12 +1,19 @@
 import { describe, expect, it } from "vitest"
 import { toContributions } from "./fetch-contributions.ts"
 
-const wrap = (weeks: unknown) => ({ data: { user: { contributionsCollection: { contributionCalendar: { weeks } } } } })
+const wrap = (weeks: unknown) => ({
+  data: { user: { contributionsCollection: { contributionCalendar: { weeks } } } },
+})
 
 describe("toContributions", () => {
   it("flattens weeks into sorted {date,count}", () => {
     const res = wrap([
-      { contributionDays: [{ date: "2026-01-03", contributionCount: 2 }, { date: "2026-01-02", contributionCount: 0 }] },
+      {
+        contributionDays: [
+          { date: "2026-01-03", contributionCount: 2 },
+          { date: "2026-01-02", contributionCount: 0 },
+        ],
+      },
       { contributionDays: [{ date: "2026-01-04", contributionCount: 5 }] },
     ])
     expect(toContributions(res as never)).toEqual([

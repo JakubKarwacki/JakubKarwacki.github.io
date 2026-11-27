@@ -20,12 +20,22 @@ describe("levelOf", () => {
 
 describe("buildGrid", () => {
   const end = Date.UTC(2026, 5, 15) // Monday
-  const g = buildGrid([{ date: "2026-06-15", count: 4 }, { date: "2026-06-15", count: 1 }, { date: "2026-06-14", count: 0 }, { date: "bad", count: 3 }], end)
+  const g = buildGrid(
+    [
+      { date: "2026-06-15", count: 4 },
+      { date: "2026-06-15", count: 1 },
+      { date: "2026-06-14", count: 0 },
+      { date: "bad", count: 3 },
+    ],
+    end,
+  )
   it("ends on endMs, starts on a Sunday, covers whole weeks", () => {
     expect(g.cells.at(-1)?.date).toBe("2026-06-15")
     expect(new Date(dayMs(g.cells[0].date)).getUTCDay()).toBe(0)
     expect(g.weeks).toBe(Math.floor((g.cells.length - 1) / 7) + 1)
-    expect(dayMs(g.cells.at(-1)!.date) - dayMs(g.cells[0].date)).toBeGreaterThanOrEqual(364 * DAY_MS)
+    expect(dayMs(g.cells.at(-1)!.date) - dayMs(g.cells[0].date)).toBeGreaterThanOrEqual(
+      364 * DAY_MS,
+    )
   })
   it("sums repeated dates and ignores invalid ones", () => {
     expect(g.cells.at(-1)?.count).toBe(5)
@@ -36,7 +46,12 @@ describe("buildGrid", () => {
 describe("computeStats", () => {
   it("computes total, busiest and streaks", () => {
     const g = buildGrid(
-      [{ date: "2026-06-11", count: 1 }, { date: "2026-06-12", count: 2 }, { date: "2026-06-14", count: 7 }, { date: "2026-06-15", count: 1 }],
+      [
+        { date: "2026-06-11", count: 1 },
+        { date: "2026-06-12", count: 2 },
+        { date: "2026-06-14", count: 7 },
+        { date: "2026-06-15", count: 1 },
+      ],
       Date.UTC(2026, 5, 15),
     )
     const s = computeStats(g.cells)
