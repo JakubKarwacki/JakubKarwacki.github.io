@@ -13,7 +13,7 @@ const CARDS: Card[] = [
     name: p.name,
     dot: "var(--c-blue)",
     href: productPath(p.slug),
-    url: `nxdeploy.com${productPath(p.slug).replace(/\/$/, "")}`,
+    url: productPath(p.slug).replace(/\/$/, ""),
     note: p.note,
   })),
   {
