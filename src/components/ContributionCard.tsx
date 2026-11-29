@@ -1,8 +1,14 @@
 import type { Point, Stats } from "../data/contributions.ts"
 import { formatDay, formatDayYear, formatInt, formatStreak, plural } from "../data/contributions.ts"
 
-/** Oś „TERAZ” w makiecie SkyHome stoi na 82% szerokości wykresu. */
-export const NOW_X = 82
+/** Poniżej tej wartości (w % szerokości) etykieta „TERAZ” stoi po lewej stronie osi, by nie wyjść poza kartę. */
+const NOW_LABEL_EDGE = 80
+
+/** „Teraz” to ostatni punkt serii: oś, kropka i etykieta dzielą jedną pozycję. Etykieta przy prawej krawędzi jest wyrównana do prawej. */
+export function nowMarker(points: readonly Point[]): { x: number; y: number; alignEnd: boolean } {
+  const end = points[points.length - 1] ?? { x: 96, y: 14 }
+  return { x: end.x, y: end.y, alignEnd: end.x >= NOW_LABEL_EDGE }
+}
 
 /**
  * Karta „Rok w kontrybucjach”. Wykres to SVG o viewBox 100×100 rozciągany na całą szerokość karty
@@ -18,16 +24,16 @@ export function ContributionCard({
   points: readonly Point[]
   path: string
 }) {
-  const end = points[points.length - 1]
-  const pos = end ? { left: `${end.x}%`, top: `${end.y}%` } : { left: "96%", top: "14%" }
+  const now = nowMarker(points)
+  const pos = { left: `${now.x}%`, top: `${now.y}%` }
   return (
     <div className="jk-surface jk-chart-card">
       <div aria-hidden="true" className="jk-chart">
         <svg viewBox="0 0 100 100" preserveAspectRatio="none">
           <line
-            x1={NOW_X}
+            x1={now.x}
             y1="0"
-            x2={NOW_X}
+            x2={now.x}
             y2="100"
             stroke="#2E2E31"
             strokeWidth="1"
@@ -50,7 +56,10 @@ export function ContributionCard({
         <span className="dot" style={pos} />
         <span className="core" style={pos} />
         <span className="tag jk-mono">{formatInt(stats.total)} / rok</span>
-        <span className="now jk-mono" style={{ left: `${NOW_X}%` }}>
+        <span
+          className={`now jk-mono${now.alignEnd ? " now-end" : ""}`}
+          style={{ left: `${now.x}%` }}
+        >
           TERAZ
         </span>
       </div>

@@ -1,5 +1,9 @@
+import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs"
+import { tmpdir } from "node:os"
+import { dirname, join } from "node:path"
 import { describe, expect, it } from "vitest"
-import { fillTemplate } from "./prerender.ts"
+import { ROUTES, routeFile } from "../src/routes.ts"
+import { fillTemplate, verifyDist } from "./prerender.ts"
 
 const template =
   '<title><!--app-title--></title><meta content="<!--app-description-->"><div id="root"><!--app-html--></div>'
@@ -18,5 +22,32 @@ describe("fillTemplate", () => {
 
   it("fails when a marker is missing", () => {
     expect(() => fillTemplate("<div></div>", { html: "", title: "", description: "" })).toThrow()
+  })
+})
+
+describe("verifyDist", () => {
+  const make = (files: string[]) => {
+    const dir = mkdtempSync(join(tmpdir(), "dist-"))
+    for (const f of files) {
+      mkdirSync(dirname(join(dir, f)), { recursive: true })
+      writeFileSync(join(dir, f), "x")
+    }
+    return dir
+  }
+  const all = [...ROUTES.map((r) => routeFile(r.path)), "CNAME"]
+
+  it("expects 5 index.html pages plus CNAME", () => {
+    expect(ROUTES).toHaveLength(5)
+    expect(all.filter((f) => f.endsWith("index.html"))).toHaveLength(5)
+    expect(all).toContain("CNAME")
+  })
+
+  it("passes when every page and CNAME exist", async () => {
+    await expect(verifyDist(make(all))).resolves.toEqual(all)
+  })
+
+  it("fails and names the missing files", async () => {
+    await expect(verifyDist(make(all.filter((f) => f !== "CNAME")))).rejects.toThrow(/CNAME/)
+    await expect(verifyDist(make(all.slice(1)))).rejects.toThrow(/index\.html/)
   })
 })

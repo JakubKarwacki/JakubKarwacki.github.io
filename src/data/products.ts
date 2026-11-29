@@ -103,7 +103,7 @@ export const PRODUCTS: readonly Product[] = [
       },
       {
         title: "Aplikacja",
-        text: "Angular (standalone, zoneless, OnPush) z modułem CRM: status leada, właściciel, aktywności. Stan sprzedażowy trzyma Firestore. Logowanie przez token Google i listę dozwolonych adresów e-mail.",
+        text: "Angular (standalone, zoneless, OnPush) z modułem CRM: status leada, właściciel, aktywności. Stan sprzedażowy trzyma Firestore.",
       },
       {
         title: "Wdrożenie",

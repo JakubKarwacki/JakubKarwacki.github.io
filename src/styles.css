@@ -10,7 +10,7 @@
   --line-3: #3a3a3d;
   --text: #ededed;
   --text-2: #8e8e93;
-  --text-3: #6e6e73;
+  --text-3: #808086;
   --text-4: #a1a1a6;
   --c-blue: #61afef;
   --c-purple: #c678dd;
@@ -636,6 +636,9 @@ a:hover {
   font-size: 10px;
   letter-spacing: 0.08em;
   color: var(--text-3);
+}
+.jk-chart .now.now-end {
+  transform: translateX(calc(-100% - 8px));
 }
 .jk-chart-copy {
   padding: 24px 28px 30px;
