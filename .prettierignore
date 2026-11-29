@@ -2,7 +2,8 @@ dist
 pnpm-lock.yaml
 node_modules
 public/contributions*.json
-src/components/ui/contribution-skyline.tsx
 *.woff2
 *.png
 *.ico
+dist-ssr
+.verify

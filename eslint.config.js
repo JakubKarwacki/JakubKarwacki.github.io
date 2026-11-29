@@ -5,7 +5,7 @@ import tseslint from "typescript-eslint"
 import prettier from "eslint-config-prettier"
 
 export default tseslint.config(
-  { ignores: ["dist", "public", "src/components/ui/contribution-skyline.tsx"] },
+  { ignores: ["dist", "dist-ssr", "public", ".verify"] },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     files: ["**/*.{ts,tsx,mjs}"],

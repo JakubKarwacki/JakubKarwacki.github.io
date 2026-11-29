@@ -1,10 +1,18 @@
 import { StrictMode } from "react"
-import { createRoot } from "react-dom/client"
-import "./index.css"
+import { hydrateRoot } from "react-dom/client"
+import "@fontsource-variable/mona-sans"
+import "@fontsource-variable/jetbrains-mono"
+import "./styles.css"
 import App from "./App.tsx"
+import { findRoute } from "./routes.ts"
 
-createRoot(document.getElementById("root")!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+const route = findRoute(window.location.pathname)
+const root = document.getElementById("root")!
+if (route) {
+  hydrateRoot(
+    root,
+    <StrictMode>
+      <App route={route} />
+    </StrictMode>,
+  )
+}
