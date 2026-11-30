@@ -1,7 +1,12 @@
 import { access, mkdir, readFile, writeFile } from "node:fs/promises"
 import { dirname, join } from "node:path"
 import { pathToFileURL } from "node:url"
+import { notFoundHtml } from "../src/notFound.ts"
 import { ROUTES, routeFile } from "../src/routes.ts"
+import { WORKER_PAGE, workerPageModule } from "./not-found-worker.ts"
+
+/** GitHub Pages serwuje ten plik ze statusem 404 dla nieznanych ścieżek. */
+export const NOT_FOUND_FILE = "404.html"
 
 type Render = (path: string) => { html: string; title: string; description: string }
 
@@ -23,9 +28,9 @@ export function fillTemplate(
     .replace("<!--app-html-->", () => page.html)
 }
 
-/** Sprawdza, że `dist` ma `index.html` każdej trasy oraz `CNAME`; inaczej rzuca błąd z listą braków. */
+/** Sprawdza, że `dist` ma `index.html` każdej trasy, `404.html` oraz `CNAME`; inaczej rzuca błąd z listą braków. */
 export async function verifyDist(distDir: string): Promise<string[]> {
-  const expected = [...ROUTES.map((r) => routeFile(r.path)), "CNAME"]
+  const expected = [...ROUTES.map((r) => routeFile(r.path)), NOT_FOUND_FILE, "CNAME"]
   const missing: string[] = []
   for (const f of expected) {
     try {
@@ -49,6 +54,9 @@ async function main() {
     await writeFile(file, fillTemplate(template, render(route.path)))
     console.log(`prerender ${route.path} -> ${routeFile(route.path)}`)
   }
+  await writeFile(join(dist.pathname, NOT_FOUND_FILE), notFoundHtml())
+  console.log(`prerender 404 -> ${NOT_FOUND_FILE}`)
+  await writeFile(WORKER_PAGE, workerPageModule())
   const files = await verifyDist(dist.pathname)
   console.log(`dist ok: ${files.length} files (${files.join(", ")})`)
 }

@@ -7,3 +7,4 @@ public/contributions*.json
 *.ico
 dist-ssr
 .verify
+deploy/cloudflare/not-found/page.js

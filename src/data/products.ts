@@ -5,7 +5,7 @@ export type Product = {
   name: string
   kind: Kind
   /** Kolor kropki na kartach w sekcji „Co buduję”. */
-  dot: "blue"
+  dot: "blue" | "cyan"
   summary: string
   /** Technologie: znaczniki z makiety SkyProjects + elementy z dokumentacji repozytorium. */
   stack: string[]
@@ -111,6 +111,43 @@ export const PRODUCTS: readonly Product[] = [
       },
     ],
     role: "Własny projekt.",
+    note: "mój projekt",
+  },
+  {
+    slug: "noisemon",
+    name: "NoiseMon",
+    kind: "własny",
+    dot: "cyan",
+    summary:
+      "Czujnik hałasu dla apartamentów: mierzy poziom dźwięku całą dobę, wykrywa imprezy analizą FFT i eskaluje alert, najpierw do gościa, potem do obsługi. Projekt jest w trakcie przywracania.",
+    stack: ["ESP32-C6", "C", "ESP-IDF", "Go", "TimescaleDB", "React"],
+    how: [
+      {
+        title: "Czujnik",
+        text: "Mikrofon I2S podłączony do ESP32-C6. Firmware w C na ESP-IDF mierzy dźwięk i wysyła odczyty oraz zdarzenia do backendu.",
+      },
+      {
+        title: "Wykrywanie",
+        text: "Analiza FFT rozpoznaje imprezy, a nie pojedyncze hałasy.",
+      },
+      {
+        title: "Alerty",
+        text: "Pierwszy poziom to wiadomość do gościa, drugi to alert dla obsługi. Powiadomienia idą e-mailem albo webhookiem.",
+      },
+      {
+        title: "Backend",
+        text: "Usługa w Go przyjmuje odczyty i zdarzenia z czujników, zapisuje je zbiorczo i wysyła powiadomienia. Model self-hosted: klient uruchamia własną instancję.",
+      },
+      {
+        title: "Dane i panel",
+        text: "Odczyty trafiają do TimescaleDB. Panel w React (Vite) pokazuje je i zarządza czujnikami oraz użytkownikami.",
+      },
+      {
+        title: "Status",
+        text: "Projekt jest w trakcie przywracania, więc nie jest to dziś działająca usługa produkcyjna.",
+      },
+    ],
+    role: "Własny projekt: firmware, backend i panel.",
     note: "mój projekt",
   },
 ]
