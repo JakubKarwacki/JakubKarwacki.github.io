@@ -13,6 +13,17 @@ describe("server render", () => {
     }
   })
 
+  it("links NoiseMon to its project page and never to noisemon.io", () => {
+    for (const path of ["/", "/projects/"]) {
+      const { html } = render(path)
+      expect(html, path).toContain('href="/projects/noisemon/"')
+      expect(html, path).not.toContain("noisemon.io")
+    }
+    const page = render("/projects/noisemon/").html
+    expect(page).toContain("w trakcie przywracania")
+    expect(page).not.toContain("noisemon.io")
+  })
+
   it("renders the home stats from contributions.json", () => {
     const { html } = render("/")
     expect(html).toContain("KONTRYBUCJE / ROK")

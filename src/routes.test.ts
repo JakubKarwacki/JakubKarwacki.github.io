@@ -11,6 +11,7 @@ describe("routes", () => {
       "/projects/bookinghost/",
       "/projects/yesgen/",
       "/projects/freshspin/",
+      "/projects/noisemon/",
     ])
   })
 
@@ -21,6 +22,7 @@ describe("routes", () => {
       "projects/bookinghost/index.html",
       "projects/yesgen/index.html",
       "projects/freshspin/index.html",
+      "projects/noisemon/index.html",
     ])
   })
 
@@ -52,7 +54,8 @@ describe("routes", () => {
 describe("product data", () => {
   it("does not link to private repositories", () => {
     const text = JSON.stringify(PRODUCTS)
-    expect(text).not.toMatch(/github\.com\/JakubKarwacki\/(bookinghost|yesgen|freshspin)/i)
+    expect(text).not.toMatch(/github\.com\/JakubKarwacki\/(bookinghost|yesgen|freshspin|noisemon)/i)
+    expect(text).not.toMatch(/noisemon\.io/i)
   })
 
   it("only offers the app link for BookingHost", () => {

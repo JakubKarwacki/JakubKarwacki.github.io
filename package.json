@@ -13,7 +13,7 @@
     "preview": "vite preview",
     "lint": "eslint .",
     "typecheck": "tsc -b --noEmit",
-    "test": "vitest run",
+    "test": "vitest run && node --test deploy/cloudflare/not-found/worker.test.js",
     "fetch-contributions": "node scripts/fetch-contributions.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check .",

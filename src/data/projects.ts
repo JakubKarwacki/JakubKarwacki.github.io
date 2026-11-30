@@ -93,10 +93,10 @@ export const PROJECTS: readonly Project[] = [
     kind: "własny",
     cats: ["prod", "iot"],
     date: "2026",
-    href: "https://noisemon.io",
-    cta: "noisemon.io →",
+    href: "/projects/noisemon/",
+    cta: "Szczegóły →",
     desc: "Czujnik hałasu dla apartamentów: mierzy dźwięk całą dobę, wykrywa imprezy analizą FFT i eskaluje alert, najpierw do gościa, potem do obsługi.",
-    tags: ["ESP32-C6", "C", "Go", "React", "mTLS"],
+    tags: ["ESP32-C6", "C", "Go", "TimescaleDB", "React"],
   },
   {
     id: 23,

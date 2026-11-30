@@ -11,18 +11,11 @@ type Card = { name: string; dot: string; href: string; url: string; note: string
 const CARDS: Card[] = [
   ...PRODUCTS.map((p) => ({
     name: p.name,
-    dot: "var(--c-blue)",
+    dot: `var(--c-${p.dot})`,
     href: productPath(p.slug),
     url: productPath(p.slug).replace(/\/$/, ""),
     note: p.note,
   })),
-  {
-    name: "NoiseMon",
-    dot: "var(--c-cyan)",
-    href: "https://noisemon.io",
-    url: "noisemon.io",
-    note: "mój projekt",
-  },
   {
     name: "YesOpen",
     dot: "var(--c-yellow)",

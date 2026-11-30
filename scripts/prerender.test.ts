@@ -3,7 +3,7 @@ import { tmpdir } from "node:os"
 import { dirname, join } from "node:path"
 import { describe, expect, it } from "vitest"
 import { ROUTES, routeFile } from "../src/routes.ts"
-import { fillTemplate, verifyDist } from "./prerender.ts"
+import { NOT_FOUND_FILE, fillTemplate, verifyDist } from "./prerender.ts"
 
 const template =
   '<title><!--app-title--></title><meta content="<!--app-description-->"><div id="root"><!--app-html--></div>'
@@ -34,11 +34,12 @@ describe("verifyDist", () => {
     }
     return dir
   }
-  const all = [...ROUTES.map((r) => routeFile(r.path)), "CNAME"]
+  const all = [...ROUTES.map((r) => routeFile(r.path)), NOT_FOUND_FILE, "CNAME"]
 
-  it("expects 5 index.html pages plus CNAME", () => {
-    expect(ROUTES).toHaveLength(5)
-    expect(all.filter((f) => f.endsWith("index.html"))).toHaveLength(5)
+  it("expects 6 index.html pages plus 404.html and CNAME", () => {
+    expect(ROUTES).toHaveLength(6)
+    expect(all.filter((f) => f.endsWith("index.html"))).toHaveLength(6)
+    expect(all).toContain("404.html")
     expect(all).toContain("CNAME")
   })
 
@@ -49,5 +50,6 @@ describe("verifyDist", () => {
   it("fails and names the missing files", async () => {
     await expect(verifyDist(make(all.filter((f) => f !== "CNAME")))).rejects.toThrow(/CNAME/)
     await expect(verifyDist(make(all.slice(1)))).rejects.toThrow(/index\.html/)
+    await expect(verifyDist(make(all.filter((f) => f !== "404.html")))).rejects.toThrow(/404\.html/)
   })
 })

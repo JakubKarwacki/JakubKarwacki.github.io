@@ -1,0 +1,5 @@
+name = "nxdeploy-dev-not-found"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+routes = [{ pattern = "nxdeploy.dev/*", zone_name = "nxdeploy.dev" }]
