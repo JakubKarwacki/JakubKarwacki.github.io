@@ -14,9 +14,19 @@ Stack: Vite, React 19, TypeScript (strict), czcionki Mona Sans i JetBrains Mono 
 | `/projects/bookinghost/` | `projects/bookinghost/index.html` |
 | `/projects/yesgen/`      | `projects/yesgen/index.html`      |
 | `/projects/freshspin/`   | `projects/freshspin/index.html`   |
+| `/projects/noisemon/`    | `projects/noisemon/index.html`    |
+| dowolna inna             | `404.html` (GitHub Pages, 404)    |
 
-Każda ścieżka to osobny plik (prerender, bez fallbacku 404). Ścieżek `/BookingHost` i `/YesGen` strona nie
-generuje: należą do produkcyjnych aplikacji na tej samej domenie.
+Każda ścieżka to osobny plik (prerender). Nieznane ścieżki dostają `404.html` ze statusem 404. Ścieżek
+`/BookingHost` i `/YesGen` strona nie generuje: należą do produkcyjnych aplikacji na tej samej domenie.
+
+## Strona 404 na nxdeploy.dev
+
+Źródło: `src/notFound.ts`. `pnpm build` zapisuje z niego `dist/404.html` i `deploy/cloudflare/not-found/page.js`
+(commituj `page.js` po zmianie `notFound.ts`; test pilnuje zgodności). Worker `nxdeploy-dev-not-found` obsługuje
+trasę `nxdeploy.dev/*` i zwraca tę stronę ze statusem 404; bardziej szczegółowe trasy (np. `nxdeploy.dev/YesGen*`)
+mają pierwszeństwo. Deploy nie jest w CI: `cd deploy/cloudflare/not-found && wrangler deploy` (albo Cloudflare MCP),
+potem sprawdź `curl -I https://nxdeploy.dev/x` (404) i `curl -I https://nxdeploy.dev/YesGen/` (aplikacja).
 
 ## Development
 

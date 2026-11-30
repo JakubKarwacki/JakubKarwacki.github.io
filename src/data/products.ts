@@ -140,7 +140,7 @@ export const PRODUCTS: readonly Product[] = [
       },
       {
         title: "Dane i panel",
-        text: "Odczyty trafiają do TimescaleDB. Panel w React (Vite) pokazuje je i zarządza regułami alertów.",
+        text: "Odczyty trafiają do TimescaleDB. Panel w React (Vite) pokazuje je i zarządza czujnikami oraz użytkownikami.",
       },
       {
         title: "Status",

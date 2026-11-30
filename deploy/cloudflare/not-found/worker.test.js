@@ -23,6 +23,15 @@ test("body has 404, message and both absolute links", async () => {
   assert.doesNotMatch(body, /<script|src=|@import|url\(/)
 })
 
+test("non-GET methods get 404 without caching", async () => {
+  for (const method of ["POST", "PUT", "DELETE"]) {
+    const res = await get("/x", method)
+    assert.equal(res.status, 404)
+    assert.equal(res.headers.get("cache-control"), "no-store")
+    assert.equal(res.headers.get("x-content-type-options"), "nosniff")
+  }
+})
+
 test("HEAD has no body but same status", async () => {
   const res = await get("/", "HEAD")
   assert.equal(res.status, 404)
